@@ -1,23 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
 
 function App() {
+
+  const [city, setCity] = useState("");
+  const [weather, setWeather] = useState(null);
+
+  const getWeather = async () => {
+    const response = await fetch(
+      `http://localhost:8080/api/weather?city=${city}`
+    );
+    const data = await response.json();
+    setWeather(data);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Weather App</h1>
+
+      <input
+        type="text"
+        placeholder="Enter city"
+        onChange={(e) => setCity(e.target.value)}
+      />
+
+      <button onClick={getWeather}>Get Weather</button>
+
+      {weather && (
+        <div className="weatherCard">
+          <h2>{weather.city}</h2>
+          <p>Temperature: {weather.temperature} °C</p>
+          <p>Humidity: {weather.humidity}%</p>
+          <p>{weather.description}</p>
+        </div>
+      )}
     </div>
   );
 }
